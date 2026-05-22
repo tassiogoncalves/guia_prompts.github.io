@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guia de Engenharia de Prompt - IF Sertão PE</title>
+    <style>
+        :root {
+            --green-primary: #329632;
+            --green-dark: #246e24;
+            --green-light: #e8f5e8;
+            --red-accent: #e63946;
+            --text-main: #2b2d42;
+            --text-muted: #6c757d;
+            --bg-body: #f8f9fa;
+            --bg-card: #ffffff;
+            --border-color: #dee2e6;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 0;
+        }
+
+        /* Header Institucional */
+        header {
+            background-color: var(--green-primary);
+            border-bottom: 4px solid var(--green-dark);
+            color: white;
+            padding: 2rem 1rem;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        header h1 {
+            font-size: 2.2rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Container Principal */
+        .container {
+            max-width: 900px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+
+        /* Introdução */
+        .intro {
+            background-color: var(--bg-card);
+            border-left: 5px solid var(--green-primary);
+            padding: 1.5rem;
+            border-radius: 4px;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+
+        .intro p {
+            color: var(--text-main);
+            font-size: 1.1rem;
+        }
+
+        /* Seções do Guia */
+        .topic-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+            transition: transform 0.2s;
+        }
+
+        .topic-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--green-primary);
+        }
+
+        .topic-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .topic-number {
+            background-color: var(--green-primary);
+            color: white;
+            border-radius: 50%;
+            width: 32px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 0.75rem;
+            font-size: 0.9rem;
+        }
+
+        .topic-title {
+            font-size: 1.3rem;
+            color: var(--green-dark);
+            font-weight: 600;
+        }
+
+        .topic-content strong {
+            color: var(--text-main);
+        }
+
+        .topic-content ul {
+            margin-top: 0.5rem;
+            padding-left: 1.25rem;
+        }
+
+        .topic-content li {
+            margin-bottom: 0.25rem;
+        }
+
+        /* Área do Prompt Final */
+        .prompt-section {
+            background-color: #1e1e24;
+            color: #f8f9fa;
+            border-radius: 8px;
+            padding: 2rem;
+            margin-top: 3rem;
+            border-top: 5px solid var(--red-accent);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+
+        .prompt-section h2 {
+            color: #ffffff;
+            margin-bottom: 0.5rem;
+            font-size: 1.6rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .prompt-section h2::before {
+            content: "🚀";
+            margin-right: 0.5rem;
+        }
+
+        .prompt-section p {
+            color: #ced4da;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .prompt-box {
+            background-color: #111115;
+            border: 1px solid #3a3a4a;
+            border-radius: 6px;
+            padding: 1.5rem;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.9rem;
+            line-height: 1.5;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            color: #a9ffb4; /* Verde código */
+        }
+
+        /* Rodapé */
+        footer {
+            text-align: center;
+            padding: 2rem 1rem;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border-color);
+            margin-top: 4rem;
+        }
+
+        /* Responsividade */
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.8rem; }
+            .topic-title { font-size: 1.1rem; }
+            .prompt-section { padding: 1rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Engenharia de Prompt para NoCode & Vibe Coding</h1>
+        <p>IF Sertão PE • Guia Prático de Estruturação de Requisitos</p>
+    </header>
+
+    <div class="container">
+        
+        <div class="intro">
+            <p><strong>Olá, Estudante!</strong> Para que uma Inteligência Artificial de desenvolvimento ou uma ferramenta de Vibe Coding construa um aplicativo funcional e sem erros de primeira, você precisa traduzir sua ideia em especificações técnicas claras. Siga o mapa mental abaixo para entender como estruturar seus comandos.</p>
+        </div>
+
+        <div class="topic-card">
+            <div class="topic-header">
+                <div class="topic-number">1</div>
+                <div class="topic-title">Contexto e Papel da IA (Roleplay)</div>
+            </div>
+            <div class="topic-content">
+                <p><strong>O que colocar:</strong> Defina explicitamente a "profissão" e a senioridade da IA. Sempre diga em qual plataforma ou ecossistema ela deve se basear (ex: Especialista em Base44, FlutterFlow ou Cursor).</p>
+                <p><em>Por que importa?</em> Isso força a IA a ignorar respostas genéricas e adotar as melhores práticas de arquitetura de software daquela ferramenta específica.</p>
+            </div>
+        </div>
+
+        <div class="topic-card">
+            <div class="topic-header">
+                <div class="topic-number">2</div>
+                <div class="topic-title">Definição do Projeto e Escopo</div>
+            </div>
+            <div class="topic-content">
+                <p><strong>O que colocar:</strong> O nome do seu aplicativo e um resumo direto do objetivo central dele, sem rodeios.</p>
+                <p><em>Por que importa?</em> Delimitar o escopo impede que a IA comece a inventar funcionalidades complexas ou desnecessárias que fujam da proposta original do seu exercício.</p>
+            </div>
+        </div>
+
+        <div class="topic-card">
+            <div class="topic-header">
+                <div class="topic-number">3</div>
+                <div class="topic-title">Identidade Visual e Design System (Vibe Visual)</div>
+            </div>
+            <div class="topic-content">
+                <p><strong>O que colocar:</strong> Evite termos abstratos como "bonito" ou "estilo moderno". Insira os códigos hexadecimais das cores (ex: <code>#0A0E17</code>), tamanho de arredondamento de bordas (<code>border-radius</code>), comportamento de temas (Dark/Light Mode) e efeitos de destaque desejados.</p>
+                <p><em>Por que importa?</em> Garante que o front-end gerado seja fiel ao protótipo visual que você imaginou, sem variações estranhas de cores.</p>
+            </div>
+        </div>
+
+        <div class="topic-card">
+            <div class="topic-header">
+                <div class="topic-number">4</div>
+                <div class="topic-title">Estrutura do Banco de Dados (Schemas & Variáveis)</div>
+            </div>
+            <div class="topic-content">
+                <p><strong>O que colocar:</strong> O nome exato das tabelas (coleções), os campos internos e o tipo de dado de cada um (texto, número, booleano, timestamp). Lembre-se também de detalhar os relacionamentos (Chaves Primárias e Estrangeiras).</p>
+                <p><em>Por que importa?</em> O banco de dados é o cérebro do app. Se a estrutura estiver errada, nenhuma tela ou botão funcionará corretamente.</p>
+            </div>
+        </div>
+
+        <div class="topic-card">
+            <div class="topic-header">
+                <div class="topic-number">5</div>
+                <div class="topic-title">Fluxo do Usuário e Regras de Negócio (Lógica de Telas)</div>
+            </div>
+            <div class="topic-content">
+                <p><strong>O que colocar:</strong> O mapeamento passo a passo de como o usuário interage com o app. Especifique o que acontece em cada tela, quais são os inputs, e quais ações exatas um botão deve disparar no banco de dados (Criar, Ler, Atualizar ou Deletar registros).</p>
+                <p><em>Por que importa?</em> É isso que transforma um layout estático em um software dinâmico e utilizável de verdade.</p>
+            </div>
+        </div>
+
+        <div class="topic-card">
+            <div class="topic-header">
+                <div class="topic-number">6</div>
+                <div class="topic-title">Formato de Saída (Output)</div>
+            </div>
+            <div class="topic-content">
+                <p><strong>O que colocar:</strong> Diga exatamente como você quer receber o resultado. Exija o script pronto para implementação, árvore de componentes ou o código limpo, eliminando explicações teóricas longas.</p>
+            </div>
+        </div>
+
+        <div class="prompt-section">
+            <h2>Modelo Prático de Prompt Consolidado</h2>
+            <p>Abaixo está um exemplo de prompt aplicando todas as regras acima. Você pode usá-lo como base para os seus projetos de Vibe Coding ou plataformas NoCode estruturadas:</p>
+            
+            <div class="prompt-box">CONTEXTO: Atue como um Arquiteto de Software NoCode/LowCode Sênior.
+
+PROJETO: Crie um Gerenciador de Tarefas Escolar Minimalista, funcional e responsivo.
+
+VIBE VISUAL (THEME):
+- Background Geral: #0A0E17 (Dark Mode Profundo)
+- Cards e Containers: #121824 com border-radius de 12px
+- Elementos de Destaque e Bordas Ativas: #00F0FF (Azul Neon/Ciano)
+- Fontes: Cor #FFFFFF para títulos e #8A99AD para textos secundários.
+
+ESTRUTURA DE DADOS (BASE44 SCHEMAS):
+- Tabela 'users' [Campos: id (text, PK), email (text, unique)]
+- Tabela 'tasks' [Campos: id (text, PK), user_id (text, FK -> users.id), title (text), status (text: "todo", "doing", "done")]
+
+FLUXO DO USUÁRIO E REGRAS DE NEGÓCIO:
+1. Tela de Entrada (/login): Input de e-mail centralizado. Ao clicar em "Entrar", se o e-mail existir no banco, logar e salvar ID no estado global; se não existir, criar o usuário no banco, salvar ID e redirecionar para o Dashboard.
+2. Dashboard (/dashboard): Layout em grid horizontal com 3 colunas fixas: "A Fazer" (filtra status="todo"), "Em Andamento" (filtra status="doing") e "Concluído" (filtra status="done").
+3. Interação do Card: Ao clicar em um card de tarefa, seu status deve progredir ciclicamente: "todo" -> "doing" -> "done". Se clicado em "done", excluir a tarefa do banco.
+4. Botão '+' Flutuante: Fixado no canto inferior direito. Ao ser clicado, abre um modal/pop-up para digitar o 'title' da tarefa. Ao salvar, insere no banco com status="todo" atrelado ao usuário logado, fecha o modal e limpa o input.
+
+SAÍDA: Forneça o script estruturado completo, pronto para implementação imediata na ferramenta, incluindo as funções de query de banco de dados e a árvore de componentes da interface de forma limpa e direta.</div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>© 2026 IF Sertão PE • Análise e Desenvolvimento de Sistemas / Informática</p>
+    </footer>
+
+</body>
+</html>
